@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>සුබ නත්තලක් වේවා!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700;900&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(220, 38, 38, 0.22), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(22, 163, 74, 0.22), transparent 42%),
+    linear-gradient(180deg, #07131a 0%, #0d2224 50%, #07131a 100%);
+  color: #f8fafc;
+  font-family: 'Noto Sans Sinhala', Arial, sans-serif;
+}
+
+.wrap { max-width: 420px; margin: 0 auto; position: relative; z-index: 10; }
+
+/* Subtle Christmas garland lights at top */
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 12px;
+  z-index: 20;
+  pointer-events: none;
+}
+.bulb {
+  width: 10px;
+  height: 14px;
+  border-radius: 50%;
+  animation: blink 1.6s ease-in-out infinite alternate;
+}
+.bulb:nth-child(3n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; }
+.bulb:nth-child(3n+2) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.4s; }
+.bulb:nth-child(3n)   { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.8s; }
+@keyframes blink {
+  from { opacity: 0.45; transform: scale(0.92); }
+  to   { opacity: 1;    transform: scale(1.12); }
+}
+
+.main-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: treeGlow 2s ease-in-out infinite alternate;
+}
+@keyframes treeGlow {
+  from { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.55)); transform: translateY(0) scale(1); }
+  to   { filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.85)); transform: translateY(-4px) scale(1.06); }
+}
+
+.falling-item {
+  position: fixed;
+  top: -12%;
+  font-size: 20px;
+  opacity: 0.65;
+  z-index: 1;
+  pointer-events: none;
+  animation-name: fall, sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes fall {
+  0%   { top: -12%; }
+  100% { top: 112%; }
+}
+@keyframes sway {
+  0%   { transform: translateX(0) rotate(0deg); }
+  50%  { transform: translateX(36px) rotate(160deg); }
+  100% { transform: translateX(0) rotate(320deg); }
+}
+
+.full-card {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px 20px;
+  position: relative;
+}
+
+.card {
+  background: linear-gradient(155deg, rgba(16, 40, 38, 0.92), rgba(12, 20, 32, 0.96));
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 22px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(22, 163, 74, 0.2);
+  width: 100%;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "❄️";
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  font-size: 64px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 16px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #fde047, #ef4444, #4ade80, #fde047);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.wish-text {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 14px;
+  margin: 16px 0;
+  min-height: 108px;
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.from {
+  font-size: 16px;
+  color: #fde047;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.btn {
+  width: 100%;
+  background: linear-gradient(90deg, #dc2626, #16a34a);
+  color: #fff;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 24px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(220, 38, 38, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(22, 163, 74, 0.45);
+}
+
+.scroll-hint {
+  font-size: 13px;
+  color: #cbd5e1;
+  animation: bounce 2s infinite;
+  text-align: center;
+  margin-top: 14px;
+  font-weight: 700;
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+.maker-section {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.maker-card {
+  background: linear-gradient(160deg, #0f2424, #0b1622);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 22px;
+  padding: 24px;
+  text-align: center;
+  width: 100%;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.maker-title {
+  font-size: 20px;
+  color: #fde047;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.input-group { margin-bottom: 15px; }
+.input-wrap { position: relative; }
+
+input {
+  width: 100%;
+  background: #071118;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  border-radius: 12px;
+  padding: 14px 48px 14px 14px;
+  color: #f8fafc;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.15);
+}
+
+.ai-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #dc2626, #facc15);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+.ai-btn svg { width: 18px; height: 18px; fill: #091118; }
+</style>
+</head>
+<body>
+
+<div class="lights" aria-hidden="true">
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+</div>
+
+<div id="fallingContainer"></div>
+
+<div class="wrap">
+  <!-- Card View Section -->
+  <section class="full-card">
+    <div class="card">
+      <div class="main-icon">🎄✨</div>
+      <h1>සුබ නත්තලක් වේවා!</h1>
+      <div class="wish-text" id="wishText">පූරණය වෙමින් පවතී...</div>
+      <div class="from" id="fromText">-</div>
+      <div class="scroll-hint">ඔබේ නත්තල් සුබපැතුම සාදා යවන්න ⬇</div>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="maker-section">
+    <div class="maker-card">
+      <div class="maker-title">🎁 ඔබේ නත්තල් සුබපැතුම හදන්න</div>
+      <form onsubmit="redirectToAd(event)">
+        <div class="input-group">
+          <input type="text" id="nameInput" placeholder="ඔබේ නම" maxlength="50" required>
+        </div>
+        <div class="input-wrap">
+          <input type="text" id="msgInput" placeholder="නත්තල් සුබපැතුම් පණිවිඩය" maxlength="120" required>
+          <button type="button" class="ai-btn" onclick="generateWish()" title="වෙනස් නත්තල් පණිවිඩයක්">
+            <svg viewBox="0 0 24 24"><path d="M12,2L15.09,8.26L22,9.27L17,14.14L18.18,21.02L12,17.77L5.82,21.02L7,14.14L2,9.27L8.91,8.26L12,2Z"/></svg>
+          </button>
+        </div>
+        <br>
+        <button type="submit" class="btn">WhatsApp හරහා යවන්න 🎄</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+const christmasWishes = [
+  "සාමය, සතුට සහ ආදරය පිරුණු සුබම සුබ නත්තලක් වේවා! 🎄✨",
+  "මේ නත්තල ඔබේත් පවුලේත් ජීවිතයට නව බලාපොරොත්තු සහ සිනහව ගෙනේවා! ❄️🎁",
+  "තරු එළිය සේ දිදුලන අනාගතයකට සුබ පැතුම් — Merry Christmas! ⭐🎅",
+  "හදවත් පුරා සතුට රැඳෙන, සුන්දර නත්තල් සමයක් වේවා! 🔔❤️",
+  "නත්තල් සීයාගේ ආශිර්වාදයෙන් ඔබේ සියලු පැතුම් ඉටු වේවා! 🦌🎄"
+];
+let wishIndex = 0;
+
+function encodePayload(obj) {
+  const jsonStr = JSON.stringify(obj);
+  return btoa(encodeURIComponent(jsonStr).replace(/%([0-9A-F]{2})/g, (match, p1) => String.fromCharCode('0x' + p1)));
+}
+
+function decodePayload(str) {
+  if (!str) return null;
+  try {
+    const jsonStr = decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    return JSON.parse(jsonStr);
+  } catch (e) {
+    return null;
+  }
+}
+
+function loadCard() {
+  const params = new URLSearchParams(window.location.search);
+  const dParam = params.get('d');
+  const payload = decodePayload(dParam);
+
+  let msg = "සාමය, සතුට සහ ආදරය පිරුණු සුබම සුබ නත්තලක් වේවා! 🎄✨";
+  let from = "ඔබේ හිතවතෙක්";
+
+  if (payload) {
+    if (payload.m) msg = payload.m;
+    if (payload.f) from = payload.f;
+  }
+
+  document.getElementById('wishText').textContent = msg;
+  document.getElementById('fromText').textContent = "- " + from;
+  createFallingItems();
+}
+
+function createFallingItems() {
+  const container = document.getElementById('fallingContainer');
+  const items = ['❄️', '🎄', '⭐', '🎁', '🔔', '❄️', '✨'];
+  for (let i = 0; i < 26; i++) {
+    const item = document.createElement('div');
+    item.classList.add('falling-item');
+    item.textContent = items[Math.floor(Math.random() * items.length)];
+    item.style.left = Math.random() * 100 + 'vw';
+    item.style.fontSize = (Math.random() * 12 + 15) + 'px';
+    item.style.animationDuration = (Math.random() * 5 + 6) + 's';
+    item.style.animationDelay = (Math.random() * 5) + 's';
+    container.appendChild(item);
+  }
+}
+
+function generateWish() {
+  const msgInput = document.getElementById('msgInput');
+  msgInput.value = christmasWishes[wishIndex];
+  wishIndex = (wishIndex + 1) % christmasWishes.length;
+}
+
+function redirectToAd(event) {
+  event.preventDefault();
+  const name = document.getElementById('nameInput').value.trim();
+  const msg = document.getElementById('msgInput').value.trim();
+
+  if (!name || !msg) return;
+
+  const encodedData = encodePayload({ m: msg, f: name });
+  const BLOGGER_URL = "https://noypolo.blogspot.com";
+
+  window.location.href = `${BLOGGER_URL}?p=Christmas_Day.html&action=share&d=${encodeURIComponent(encodedData)}`;
+}
+
+window.onload = loadCard;
+</script>
+</body>
+</html>
